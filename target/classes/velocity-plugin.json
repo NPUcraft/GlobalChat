@@ -1,0 +1,1 @@
+{"id":"globalchat","name":"GlobalChat","version":"1.0.0","description":"Velocity global chat plugin.","url":"https://docs.npucraft.com","authors":["NPUcraft"],"dependencies":[{"id":"miniplaceholders","optional":true}],"main":"com.npucraft.GlobalChatPlugin"}

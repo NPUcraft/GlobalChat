@@ -1,0 +1,117 @@
+# 加载 `lang/<规范化名>.yml`（jar 内 `resources/lang/` 或数据目录 `lang/`）。
+language: zh_CN
+
+channels:
+  default:
+    format: "<reset><gray>[</gray><yellow>{server}</yellow><gray>]</gray><green><white><</white>{player}<white>></white></green><dark_gray>:</dark_gray> <white>{message}</white>"
+    # 本频道允许的子服（Velocity 注册名，不区分大小写）
+    # - `[]` 或不写：本频道不限制子服（所有后端都可收发）
+    # - `"server1"`：仅允许某一个子服
+    # - `["server1","server2"]`：允许列表
+    allowed-servers: []
+    # 是否允许“未开启全局频道（/g off）”的玩家也收到本频道消息
+    # - false：仅同频道且已开启的玩家能收到（默认）
+    # - true：未开启频道的玩家也会收到；但“已开启其它频道”的玩家仍不会收到
+    deliver-to-opted-out: false
+
+  # 示例：第二频道（如小游戏/活动）；发送需权限 globalchat.send.games，/g on games
+  games:
+    format: "<reset><gray><light_purple>{channel}</light_purple>[</gray><yellow>{server}</yellow><gray>]</gray><green><white><</white>{player}<white>></white></green><dark_gray>:</dark_gray> <white>{message}</white>"
+    allowed-servers: []
+    deliver-to-opted-out: false
+
+chat:
+  # 单条全局聊天最大长度（Unicode 码点），公告同限
+  max-message-length: 256
+
+  # 全局频道消息前追加的 MiniMessage，留空不追加
+  message-prefix: ""
+
+  # 发送间隔（秒），0 不限制
+  # 权限 globalchat.bypass.cooldown 可绕过冷却
+  cooldown-seconds: 1
+
+  # 进服时是否自动开启全局频道：
+  # - false / off / no：进服不自动开启
+  # - "" 或 "default"：自动开启第一个频道
+  # - 其他非空字符串：自动开启对应频道 id（会转为小写）
+  #   （如果你希望只在进服时开启某个固定频道，把它改成该频道 id）
+  auto-on-join: "default"
+
+  # 聊天历史容量：0 表示禁用历史（玩家侧 `/g history` 也会显示不可用）
+  history-max-entries: 50
+
+  # `/g history` 分页每页条数
+  history-page-size: 10
+
+  # 进服时是否发送历史
+  history-show-on-join: false
+
+  # 进服时发送的历史行数（仅在 history-show-on-join=true 时生效）
+  history-on-join-lines: 5
+
+  # `@玩家` 是否高亮显示（MiniMessage 颜色）
+  # 代理会向客户端注册在线玩家名与 `@玩家名` 的聊天补全（需客户端 ≥1.19.1；进子服后可能会由后端覆盖，插件会在进服后短时内再次同步）
+  mention-highlights: true
+
+  # 被提及玩家是否播放提示音
+  mention-ping-sound: true
+
+  # 是否在 Velocity 控制台为每条全局聊天额外打印一行 [GlobalChat] 日志（true 时可能与代理自带聊天日志重复）
+  log-player-messages-to-console: true
+
+  # 是否在频道模板、公告模板、message-prefix 中解析 MiniPlaceholders 标签（需安装插件 miniplaceholders）
+  # 解析时的「上下文」为发送者：全局聊天与历史为原发送玩家；/gb 为执行命令的 CommandSource（玩家或控制台）
+  mini-placeholders: false
+
+  # 子服「注册名」→ 聊天模板里 {server} 的显示文本（velocity.toml 里 [servers] 的名称，键不区分大小写）
+  # 未列出的子服仍显示注册名；频道 allowed-servers 白名单仍必须填注册名，不受此处影响。
+  # 示例：
+  # server-display-names:
+  #   lobby: "大厅"
+  #   survival: "生存服"
+  server-display-names: 
+    Lobby: "登陆大厅"
+    Survival-Main: "主服"
+    Survival-Industry: "工业服"
+    Survival-Resource: "资源服"
+
+
+admin-broadcast:
+  # 管理员公告聊天栏模板
+  # 支持 MiniMessage 占位符：{player} {message} {server} {proxy} {channel} {ping} {uuid}（其中 {channel} 为本次公告目标频道 id）
+  format: "<reset><dark_red><bold>[公告]</bold></dark_red> <yellow>{player}</yellow> <dark_gray>·</dark_gray> <gray>({server})</gray><dark_gray>:</dark_gray> <white>{message}</white>"
+  # 公告正文自动换行宽度（按 Unicode 码点计）
+  # - 0：关闭自动换行
+  # - 推荐 32~80；默认 48
+  # 聊天栏与副标题多行由客户端按「一条消息内多行」渲染（Adventure 换行），无需在模板里写换行标签
+  wrap-width: 48
+
+  fullscreen:
+    # 大标题模板
+    title: "<gradient:#F59E0B:#FBBF24><bold>公告</bold></gradient>"
+    # 副标题模板
+    subtitle: "<white>{message}</white>"
+
+    # Title 显示时序（ticks），由 /gb（或 /globalchatbroadcast）title 或 both 使用
+    # - fade-in：淡入 ticks
+    # - stay：停留 ticks（命令中可写「秒」覆盖：/gb title 5 正文 → stay 5 秒；不写则用此处；换算后最长 600 ticks）
+    # - fade-out：淡出 ticks
+    fade-in: 10
+    stay: 100
+    fade-out: 20
+
+# 语言文案可选覆盖（不填/留空视为不覆盖，由 lang/<locale>.yml 内置文案生效）
+messages:
+  # 无权限提示：同时覆盖 lang 中的 chat.no-permission（不能发全局聊天）与 command.no-permission（/g 子命令等）
+  no-permission: ""
+  # /g on 成功提示（用于 channel.toggle-on）
+  toggle-on: ""
+  # /g off 成功提示（用于 channel.toggle-off）
+  toggle-off: ""
+  # /g help / 未知子命令的用法
+  usage: ""
+  # 冷却提示（用于 chat.cooldown-wait）
+  chat-cooldown: ""
+  # 当前子服未开放全局聊天
+  server-not-allowed: ""

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.npucraft.command.GlobalChatCommandTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.611 s -- in com.npucraft.command.GlobalChatCommandTest
